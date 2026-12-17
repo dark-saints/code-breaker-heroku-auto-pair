@@ -1,14 +1,12 @@
 {
-  "name": "0-code-breaker",
-  "description": "Fast multi-device WhatsApp bot: \ud835\udfce% C\u13be\u13a0\u13ac B\u13d2\u13ac\u13aa\u13e6\u13ac\u13d2",
-  "logo": "https://raw.githubusercontent.com/dark-saints/0-code-breaker-bot/main/assets/logo.png",
-  "docs": "https://github.com/dark-saints/0-code-breaker#readme",
+  "name": "code-breaker-heroku-auto-pair",
+  "description": "Fast multi-device WhatsApp bot with automatic pairing",
   "keywords": [
     "whatsapp-bot",
     "baileys",
     "code-breaker"
   ],
+  "repository": "https://github.com/dark-saints/code-breaker-heroku-auto-pair",
   "success_url": "/",
-  "repository": "https://github.com/dark-saints/0-code-breaker-bot",
   "stack": "container"
 }
