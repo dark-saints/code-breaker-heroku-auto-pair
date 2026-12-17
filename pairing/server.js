@@ -19,6 +19,8 @@ const SESSION_TTL = 10 * 60 * 1000; // 10 minutes
 const SESSION_DIR = path.join(process.cwd(), 'session');
 let botProcess = null;
 let deploymentStarting = false;
+let activePairingSocket = null;
+let activePairingSaveCreds = null;
 const logger = pino({ level: process.env.LOG_LEVEL || 'warn' });
 
 const sessions = new Map(); // token -> { status, code, dir, sock, error, timer }
@@ -88,6 +90,10 @@ async function cleanup(token) {
     if (!s) return;
     sessions.delete(token);
     try { s.sock?.end(undefined); } catch {}
+    if (activePairingSocket === s.sock) {
+        activePairingSocket = null;
+        activePairingSaveCreds = null;
+    }
     // Baileys may still be flushing creds.update after the socket closes.
     // Wait before removing the directory so the async write cannot race rmSync.
     await sleep(1000);
@@ -101,21 +107,30 @@ async function startPair(number) {
     if (deploymentStarting || botProcess) throw new Error('This deployment is already connecting or running.');
     fs.mkdirSync(SESSION_DIR, { recursive: true });
     const dir = SESSION_DIR;
-    const { state, saveCreds } = await useMultiFileAuthState(dir);
-    const { version } = await fetchLatestBaileysVersion();
-
-    const sock = makeWASocket({
-        version,
-        auth: {
-            creds: state.creds,
-            keys: makeCacheableSignalKeyStore(state.keys, logger)
-        },
-        logger,
-        browser: Browsers.macOS('Desktop'),
-        markOnlineOnConnect: false,
-        generateHighQualityLinkPreview: false,
-        syncFullHistory: false
-    });
+    let sock = activePairingSocket;
+    let saveCreds = activePairingSaveCreds;
+    if (!sock || ['closed', 'closing', 'destroyed'].includes(sock.getStatus?.())) {
+        const { state, saveCreds: persistCreds } = await useMultiFileAuthState(dir);
+        const { version } = await fetchLatestBaileysVersion();
+        saveCreds = persistCreds;
+        sock = makeWASocket({
+            version,
+            logger,
+            browser: ['Ubuntu', 'Chrome', '20.0.04'],
+            auth: {
+                creds: state.creds,
+                keys: makeCacheableSignalKeyStore(state.keys, pino({ level: 'fatal' }).child({ level: 'fatal' }))
+            },
+            markOnlineOnConnect: true,
+            generateHighQualityLinkPreview: true,
+            syncFullHistory: false,
+            defaultQueryTimeoutMs: 60000,
+            connectTimeoutMs: 60000,
+            keepAliveIntervalMs: 10000
+        });
+        activePairingSocket = sock;
+        activePairingSaveCreds = saveCreds;
+    }
 
     const entry = { status: 'waiting', code: null, dir, sock, error: null, connectionState: 'starting' };
     sessions.set(token, entry);
