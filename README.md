@@ -11,17 +11,17 @@ A fast, multi-device WhatsApp bot built on [Baileys](https://github.com/WhiskeyS
 <br/>
 
 [![WhatsApp Channel](https://img.shields.io/badge/CODE%20BREAKER%20Official%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/120363433928485564@newsletter)
-[![GitHub stars](https://img.shields.io/github/stars/dark-saints/0-code-breaker-bot?style=for-the-badge&logo=github&color=181717)](https://github.com/dark-saints/0-code-breaker-bot/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/dark-saints/0-code-breaker-bot?style=for-the-badge&logo=github&color=181717)](https://github.com/dark-saints/0-code-breaker-bot/fork)
+[![GitHub stars](https://img.shields.io/github/stars/dark-saints/code-breaker-heroku-auto-pair?style=for-the-badge&logo=github&color=181717)](https://github.com/dark-saints/code-breaker-heroku-auto-pair/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/dark-saints/code-breaker-heroku-auto-pair?style=for-the-badge&logo=github&color=181717)](https://github.com/dark-saints/code-breaker-heroku-auto-pair/fork)
 [![Node](https://img.shields.io/badge/Node.js-20%2B-3C873A?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
-[![License](https://img.shields.io/github/license/dark-saints/0-code-breaker-bot?style=for-the-badge&color=22d3ee)](LICENSE)
+[![License](https://img.shields.io/github/license/dark-saints/code-breaker-heroku-auto-pair?style=for-the-badge&color=22d3ee)](LICENSE)
 
 <br/>
 
-<a href="https://dashboard.heroku.com/new?template=https://github.com/dark-saints/0-code-breaker-bot"><img src="https://img.shields.io/badge/Deploy-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white" alt="Heroku"/></a>
-<a href="https://render.com/deploy?repo=https://github.com/dark-saints/0-code-breaker-bot"><img src="https://img.shields.io/badge/Deploy-Render-000000?style=for-the-badge&logo=render&logoColor=white" alt="Render"/></a>
-<a href="https://app.koyeb.com/deploy?type=git&repository=github.com/dark-saints/0-code-breaker-bot&branch=main&name=code-breaker-bot"><img src="https://img.shields.io/badge/Deploy-Koyeb-FF009D?style=for-the-badge&logo=koyeb&logoColor=white" alt="Koyeb"/></a>
-<a href="https://railway.app/new/template?template=https://github.com/dark-saints/0-code-breaker-bot"><img src="https://img.shields.io/badge/Deploy-Railway-8534F3?style=for-the-badge&logo=railway&logoColor=white" alt="Railway"/></a>
+<a href="https://dashboard.heroku.com/new?template=https://github.com/dark-saints/code-breaker-heroku-auto-pair"><img src="https://img.shields.io/badge/Deploy-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white" alt="Heroku"/></a>
+<a href="https://render.com/deploy?repo=https://github.com/dark-saints/code-breaker-heroku-auto-pair"><img src="https://img.shields.io/badge/Deploy-Render-000000?style=for-the-badge&logo=render&logoColor=white" alt="Render"/></a>
+<a href="https://app.koyeb.com/deploy?type=git&repository=github.com/dark-saints/code-breaker-heroku-auto-pair&branch=main&name=code-breaker-bot"><img src="https://img.shields.io/badge/Deploy-Koyeb-FF009D?style=for-the-badge&logo=koyeb&logoColor=white" alt="Koyeb"/></a>
+<a href="https://railway.app/new/template?template=https://github.com/dark-saints/code-breaker-heroku-auto-pair"><img src="https://img.shields.io/badge/Deploy-Railway-8534F3?style=for-the-badge&logo=railway&logoColor=white" alt="Railway"/></a>
 
 </div>
 
@@ -35,8 +35,8 @@ The `pairing/` folder is a small web app that gives you a **pairing code** and a
 
 | Host it for free | |
 |---|---|
-| **Render** | [![Deploy Pairing to Render](https://img.shields.io/badge/Deploy%20Pairing-Render-000000?style=for-the-badge&logo=render&logoColor=white)](https://render.com/new/web?repo=https://github.com/dark-saints/0-code-breaker-bot&rootDir=pairing&env=node) |
-| **Koyeb** | [![Deploy Pairing to Koyeb](https://img.shields.io/badge/Deploy%20Pairing-Koyeb-FF009D?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com/deploy?type=git&repository=github.com/dark-saints/0-code-breaker-bot&branch=main&builder=dockerfile&dockerfile=pairing/Dockerfile&name=code-breaker-pairing) |
+| **Render** | [![Deploy Pairing to Render](https://img.shields.io/badge/Deploy%20Pairing-Render-000000?style=for-the-badge&logo=render&logoColor=white)](https://render.com/new/web?repo=https://github.com/dark-saints/code-breaker-heroku-auto-pair&rootDir=pairing&env=node) |
+| **Koyeb** | [![Deploy Pairing to Koyeb](https://img.shields.io/badge/Deploy%20Pairing-Koyeb-FF009D?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com/deploy?type=git&repository=github.com/dark-saints/code-breaker-heroku-auto-pair&branch=main&builder=dockerfile&dockerfile=pairing/Dockerfile&name=code-breaker-pairing) |
 | **Run locally** | `cd pairing && npm install && npm start` → open `http://localhost:3000` |
 
 Then:
@@ -61,8 +61,8 @@ COMMAND_MODE=public
 TIMEZONE=Africa/Nairobi
 CHANNEL_LINK=https://whatsapp.com/channel/120363433928485564@newsletter
 CHANNEL_INVITE_KEY=120363433928485564
-REPO_LINK=https://github.com/dark-saints/0-code-breaker-bot
-UPDATE_URL=https://github.com/dark-saints/0-code-breaker-bot/archive/refs/heads/main.zip
+REPO_LINK=https://github.com/dark-saints/code-breaker-heroku-auto-pair
+UPDATE_URL=https://github.com/dark-saints/code-breaker-heroku-auto-pair/archive/refs/heads/main.zip
 ```
 
 ### 3. Run it
@@ -143,7 +143,7 @@ Or on a panel / VPS: upload the repo, set the variables above, run `npm install 
 ## Links
 
 - **WhatsApp channel:** https://whatsapp.com/channel/120363433928485564@newsletter
-- **GitHub:** https://github.com/dark-saints/0-code-breaker-bot
+- **GitHub:** https://github.com/dark-saints/code-breaker-heroku-auto-pair
 
 ## Credit
 

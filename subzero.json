@@ -1,7 +1,7 @@
 {
   "name": "0-code-breaker",
   "description": "Fast multi-device WhatsApp bot: 𝟎% CᎾᎠᎬ BᏒᎬᎪᏦᎬᏒ",
-  "logo": "https://raw.githubusercontent.com/dark-saints/0-code-breaker-bot/main/assets/logo.png",
+  "logo": "https://raw.githubusercontent.com/dark-saints/code-breaker-heroku-auto-pair/main/assets/logo.png",
   "docs": "https://github.com/dark-saints/0-code-breaker#readme",
   "keywords": [
     "whatsapp-bot",
@@ -9,7 +9,7 @@
     "code-breaker"
   ],
   "success_url": "/",
-  "repository": "https://github.com/dark-saints/0-code-breaker-bot",
+  "repository": "https://github.com/dark-saints/code-breaker-heroku-auto-pair",
   "stack": "container",
   "env": {
     "SESSION_ID": {
@@ -65,12 +65,12 @@
     "REPO_LINK": {
       "description": "Your GitHub repository.",
       "required": false,
-      "value": "https://github.com/dark-saints/0-code-breaker-bot"
+      "value": "https://github.com/dark-saints/code-breaker-heroku-auto-pair"
     },
     "UPDATE_URL": {
       "description": "Update zip URL used by .update.",
       "required": false,
-      "value": "https://github.com/dark-saints/0-code-breaker-bot/archive/refs/heads/main.zip"
+      "value": "https://github.com/dark-saints/code-breaker-heroku-auto-pair/archive/refs/heads/main.zip"
     },
     "DATABASE_URL": {
       "description": "MongoDB / PostgreSQL / MySQL URL (optional).",
