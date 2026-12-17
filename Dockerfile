@@ -1,13 +1,17 @@
 FROM node:20-bullseye
+
 USER root
 RUN apt-get update && \
-    apt-get install -y ffmpeg webp imagemagick git python3 build-essential && \
+    apt-get install -y --no-install-recommends ffmpeg webp imagemagick git python3 build-essential && \
     rm -rf /var/lib/apt/lists/*
-USER node
+
 WORKDIR /home/node/code-breaker
-COPY --chown=node:node . .
-RUN npm install --omit=dev --no-audit --no-fund
-EXPOSE 5000
+COPY . .
+RUN chown -R node:node /home/node/code-breaker
+
+USER node
+RUN npm ci --omit=dev --no-audit --no-fund
+
 ENV NODE_ENV=production
-ENV PORT=5000
+EXPOSE 5000
 CMD ["node", "pairing/server.js"]

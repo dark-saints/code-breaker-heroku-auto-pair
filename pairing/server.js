@@ -78,17 +78,22 @@ async function startPair(number) {
                 setTimeout(async () => {
                     try { sock.end(undefined); } catch {}
                     try {
-                        await new Promise(resolve => appServer.close(resolve));
                         botProcess = spawn(process.execPath, ['index.js'], {
                             cwd: process.cwd(),
                             env: { ...process.env, OWNER_NUMBER: number },
                             stdio: 'inherit'
+                        });
+                        botProcess.on('error', error => {
+                            console.error('[BOT] Could not start bot:', error.message);
+                            botProcess = null;
+                            deploymentStarting = false;
                         });
                         botProcess.on('exit', code => {
                             console.error(`[BOT] Process exited with code ${code}`);
                             botProcess = null;
                             deploymentStarting = false;
                         });
+                        console.log('[BOT] Bot process launched; pairing website remains available.');
                     } catch (error) {
                         console.error('[BOT] Could not start bot:', error.message);
                         deploymentStarting = false;
@@ -110,12 +115,26 @@ async function startPair(number) {
     });
 
     try {
+        // Pairing-code flow does not require waiting for a QR event. Baileys
+        // initializes the socket first, then accepts requestPairingCode().
         await new Promise((resolve, reject) => {
-            const t = setTimeout(() => reject(new Error('timeout')), 15000);
-            sock.ev.on('connection.update', (u) => {
-                if (u.qr) { clearTimeout(t); resolve(); }
-                if (u.connection === 'close') { clearTimeout(t); reject(new Error('closed')); }
-            });
+            let settled = false;
+            const finish = (fn, value) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(t);
+                sock.ev.off('connection.update', onUpdate);
+                fn(value);
+            };
+            const onUpdate = (u) => {
+                if (u.connection === 'close') {
+                    finish(reject, new Error('closed'));
+                } else if (u.connection === 'connecting' || u.qr) {
+                    finish(resolve);
+                }
+            };
+            const t = setTimeout(() => finish(resolve), 5000);
+            sock.ev.on('connection.update', onUpdate);
         });
         entry.code = await sock.requestPairingCode(number);
         entry.status = 'code';
